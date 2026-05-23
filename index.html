@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>African Makeup Academy — École Professionnelle de Maquillage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --noir: #0a0806;
+    --noir-2: #111009;
+    --noir-3: #1a1710;
+    --or: #c9a84c;
+    --or-clair: #e2c97e;
+    --or-pale: #f5e9c8;
+    --creme: #f0e6d3;
+    --gris: #6b6457;
+    --font-titre: 'Cinzel', serif;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-body: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--noir);
+    color: var(--creme);
+    font-family: var(--font-body);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR CUSTOM */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--or);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1px solid var(--or);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s ease, width 0.3s, height 0.3s;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9000;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, rgba(10,8,6,0.95), transparent);
+  }
+
+  .nav-logo {
+    font-family: var(--font-titre);
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    color: var(--or);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--creme);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--or-clair); }
+
+  .nav-cta {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--noir);
+    background: var(--or);
+    border: none;
+    padding: 10px 24px;
+    cursor: none;
+    transition: background 0.3s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--or-clair); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    overflow: hidden;
+    padding: 0 60px 100px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 50%),
+      linear-gradient(160deg, #0a0806 0%, #15120a 50%, #0a0806 100%);
+  }
+
+  /* Decorative vertical lines */
+  .hero-lines {
+    position: absolute;
+    top: 0; right: 120px;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.3) 30%, rgba(201,168,76,0.3) 70%, transparent);
+  }
+  .hero-lines::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 40px;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.1) 40%, rgba(201,168,76,0.1) 60%, transparent);
+  }
+
+  .hero-badge {
+    position: absolute;
+    top: 140px; right: 60px;
+    font-family: var(--font-titre);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--or);
+    opacity: 0.8;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    animation: fadeInRight 1.5s 0.8s both;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    animation: fadeInUp 1.2s 0.2s both;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--or);
+  }
+
+  .hero-eyebrow span {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--or);
+  }
+
+  .hero-title {
+    font-family: var(--font-titre);
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 400;
+    line-height: 1.0;
+    color: var(--creme);
+    margin-bottom: 12px;
+  }
+
+  .hero-title em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(52px, 7.5vw, 104px);
+    color: var(--or-clair);
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--creme);
+    opacity: 0.6;
+    margin: 28px 0 48px;
+    max-width: 480px;
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--noir);
+    background: var(--or);
+    border: none;
+    padding: 18px 40px;
+    cursor: none;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--or-clair); transform: translateY(-2px); }
+
+  .btn-secondary {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--or);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 18px 40px;
+    cursor: none;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--or); color: var(--or-clair); }
+
+  /* STATS BAND */
+  .stats-band {
+    background: var(--noir-3);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 48px 60px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 0 40px;
+    border-right: 1px solid rgba(201,168,76,0.1);
+    animation: fadeInUp 0.8s both;
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: var(--font-titre);
+    font-size: 48px;
+    color: var(--or);
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--creme);
+    opacity: 0.5;
+  }
+
+  /* SECTION COMMUNE */
+  section {
+    padding: 120px 60px;
+  }
+
+  .section-header {
+    margin-bottom: 80px;
+  }
+
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--or);
+  }
+  .section-eyebrow span {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--or);
+  }
+
+  .section-title {
+    font-family: var(--font-titre);
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 400;
+    color: var(--creme);
+    line-height: 1.1;
+  }
+  .section-title em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--or-clair);
+  }
+
+  /* FORMATIONS */
+  .formations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .formation-card {
+    background: var(--noir-2);
+    padding: 48px 40px;
+    border: 1px solid rgba(201,168,76,0.08);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.3s;
+  }
+  .formation-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--or);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+    transform-origin: left;
+  }
+  .formation-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+  .formation-card:hover::before { transform: scaleX(1); }
+
+  .formation-num {
+    font-family: var(--font-titre);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--or);
+    opacity: 0.5;
+    margin-bottom: 32px;
+    display: block;
+  }
+
+  .formation-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 28px;
+    opacity: 0.8;
+  }
+
+  .formation-title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--creme);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .formation-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--creme);
+    opacity: 0.5;
+    margin-bottom: 32px;
+  }
+
+  .formation-duree {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--or);
+    opacity: 0.7;
+  }
+
+  /* ABOUT */
+  .about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--noir-3);
+    border: 1px solid rgba(201,168,76,0.15);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-frame-inner {
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(201,168,76,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .about-initials {
+    font-family: var(--font-titre);
+    font-size: 80px;
+    color: var(--or);
+    opacity: 0.15;
+    line-height: 1;
+  }
+
+  .about-photo-label {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--or);
+    opacity: 0.4;
+  }
+
+  .about-corner {
+    position: absolute;
+    width: 24px; height: 24px;
+    border-color: var(--or);
+    border-style: solid;
+    opacity: 0.4;
+  }
+  .about-corner.tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+  .about-corner.tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
+  .about-corner.bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
+  .about-corner.br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+  .about-tag {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--or);
+    color: var(--noir);
+    padding: 20px 24px;
+    font-family: var(--font-titre);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .about-tag strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0;
+    margin-bottom: 2px;
+  }
+
+  .about-text .section-header { margin-bottom: 40px; }
+
+  .about-body {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--creme);
+    opacity: 0.75;
+    margin-bottom: 40px;
+  }
+
+  .about-signature {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--or);
+    opacity: 0.8;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-section {
+    background: var(--noir-2);
+    border-top: 1px solid rgba(201,168,76,0.08);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    margin-top: 64px;
+  }
+
+  .testimonial-card {
+    position: relative;
+    padding: 40px;
+    border: 1px solid rgba(201,168,76,0.1);
+    background: var(--noir);
+  }
+
+  .testimonial-quote {
+    font-family: var(--font-titre);
+    font-size: 64px;
+    color: var(--or);
+    opacity: 0.2;
+    line-height: 0.5;
+    margin-bottom: 24px;
+  }
+
+  .testimonial-text {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--creme);
+    opacity: 0.8;
+    margin-bottom: 32px;
+  }
+
+  .testimonial-author {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--or);
+    opacity: 0.7;
+  }
+
+  .testimonial-role {
+    font-size: 11px;
+    color: var(--creme);
+    opacity: 0.35;
+    margin-top: 4px;
+  }
+
+  /* CTA FINAL */
+  .cta-section {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  }
+
+  .cta-section .section-title {
+    font-size: clamp(40px, 6vw, 80px);
+    margin-bottom: 24px;
+  }
+
+  .cta-sub {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-style: italic;
+    color: var(--creme);
+    opacity: 0.55;
+    margin-bottom: 56px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 48px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: var(--font-titre);
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    color: var(--or);
+    opacity: 0.7;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--creme);
+    opacity: 0.35;
+    text-decoration: none;
+    transition: opacity 0.3s;
+  }
+  .footer-links a:hover { opacity: 0.7; }
+
+  .footer-copy {
+    font-size: 11px;
+    color: var(--creme);
+    opacity: 0.25;
+    letter-spacing: 0.1em;
+  }
+
+  /* DIVIDER */
+  .or-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0 0 80px;
+  }
+  .or-divider::before, .or-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.3));
+  }
+  .or-divider::after {
+    background: linear-gradient(to left, transparent, rgba(201,168,76,0.3));
+  }
+  .or-divider span {
+    font-family: var(--font-titre);
+    font-size: 16px;
+    color: var(--or);
+    opacity: 0.5;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(20px) rotate(180deg); }
+    to { opacity: 0.8; transform: translateX(0) rotate(180deg); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* WHATSAPP FLOAT */
+  .whatsapp-btn {
+    position: fixed;
+    bottom: 40px; right: 40px;
+    width: 56px; height: 56px;
+    background: var(--or);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    z-index: 200;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 1s 1.5s both;
+  }
+  .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(201,168,76,0.4); }
+  .whatsapp-btn svg { width: 26px; height: 26px; fill: var(--noir); }
+
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/221XXXXXXXXX" class="whatsapp-btn" title="Contactez-nous sur WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">AMA</a>
+  <ul class="nav-links">
+    <li><a href="#formations">Formations</a></li>
+    <li><a href="#fondatrice">L'Académie</a></li>
+    <li><a href="#temoignages">Témoignages</a></li>
+  </ul>
+  <a href="#inscription" class="nav-cta">S'inscrire</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-badge">Dakar · Sénégal · Afrique Francophone</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span>Depuis 2004 — L'excellence du maquillage professionnel</span>
+    </div>
+    <h1 class="hero-title">
+      African Makeup
+      <em>Academy</em>
+    </h1>
+    <p class="hero-sub">La première école dédiée au maquillage professionnel en Afrique francophone. Formez-vous avec les meilleures.</p>
+    <div class="hero-actions">
+      <a href="#formations" class="btn-primary">Découvrir les formations</a>
+      <a href="#fondatrice" class="btn-secondary">Notre histoire</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat-item">
+    <span class="stat-num">20+</span>
+    <span class="stat-label">Années d'expertise</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">500+</span>
+    <span class="stat-label">Diplômées formées</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">15+</span>
+    <span class="stat-label">Pays représentés</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">N°1</span>
+    <span class="stat-label">En Afrique francophone</span>
+  </div>
+</div>
+
+<!-- FORMATIONS -->
+<section id="formations">
+  <div class="section-header reveal">
+    <div class="section-eyebrow"><span>Nos programmes</span></div>
+    <h2 class="section-title">Des formations <em>d'exception</em></h2>
+  </div>
+  <div class="formations-grid">
+    <div class="formation-card reveal">
+      <span class="formation-num">01</span>
+      <svg class="formation-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="18" r="10" stroke="#c9a84c" stroke-width="1.5"/>
+        <path d="M16 38c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M34 20c2 1.5 4 4 4 7" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+        <path d="M14 20c-2 1.5-4 4-4 7" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+      </svg>
+      <h3 class="formation-title">Maquillage Professionnel</h3>
+      <p class="formation-desc">Maîtrisez les techniques fondamentales et avancées du maquillage : teint, yeux, lèvres, contouring et mise en beauté complète.</p>
+      <span class="formation-duree">3 mois · Présentiel</span>
+    </div>
+    <div class="formation-card reveal" style="transition-delay: 0.1s">
+      <span class="formation-num">02</span>
+      <svg class="formation-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 36L24 12L36 36" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 28h16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="24" cy="10" r="2" fill="#c9a84c" opacity="0.5"/>
+      </svg>
+      <h3 class="formation-title">Maquillage Mariée & Événementiel</h3>
+      <p class="formation-desc">Spécialisation dédiée aux grandes occasions : mariages, cérémonies, shootings photos et événements de prestige.</p>
+      <span class="formation-duree">6 semaines · Intensif</span>
+    </div>
+    <div class="formation-card reveal" style="transition-delay: 0.2s">
+      <span class="formation-num">03</span>
+      <svg class="formation-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="14" width="28" height="20" rx="2" stroke="#c9a84c" stroke-width="1.5"/>
+        <path d="M18 14V10M30 14V10" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M10 22h28" stroke="#c9a84c" stroke-width="1.2" opacity="0.4"/>
+        <circle cx="19" cy="29" r="2" fill="#c9a84c" opacity="0.6"/>
+        <circle cx="29" cy="29" r="2" fill="#c9a84c" opacity="0.3"/>
+      </svg>
+      <h3 class="formation-title">Formation en Ligne</h3>
+      <p class="formation-desc">Accédez à l'excellence de l'AMA depuis partout en Afrique. Modules vidéo, mentorat live et certification reconnue.</p>
+      <span class="formation-duree">À votre rythme · En ligne</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="fondatrice" style="background: var(--noir-2); border-top: 1px solid rgba(201,168,76,0.06); border-bottom: 1px solid rgba(201,168,76,0.06);">
+  <div class="about-section">
+    <div class="about-visual reveal">
+      <div class="about-frame">
+        <div class="about-frame-inner">
+          <div class="about-initials">KND</div>
+          <span class="about-photo-label">Khady Niang Diakhaté</span>
+        </div>
+        <div class="about-corner tl"></div>
+        <div class="about-corner tr"></div>
+        <div class="about-corner bl"></div>
+        <div class="about-corner br"></div>
+      </div>
+      <div class="about-tag">
+        <strong>2004</strong>
+        Fondée à Dakar
+      </div>
+    </div>
+    <div class="about-text reveal" style="transition-delay: 0.15s">
+      <div class="section-header">
+        <div class="section-eyebrow"><span>La fondatrice</span></div>
+        <h2 class="section-title">Une vision, <em>une pionnière</em></h2>
+      </div>
+      <p class="about-body">
+        Khady Niang Diakhaté a fondé l'African Makeup Academy avec une conviction profonde : que le talent africain mérite une formation d'excellence, ancrée dans notre identité et ouverte sur le monde.
+      </p>
+      <p class="about-body" style="margin-top: -16px;">
+        Vingt ans plus tard, l'AMA est devenue la référence incontournable du maquillage professionnel en Afrique francophone, ayant formé des centaines d'artistes maquilleurs reconnus dans toute la sous-région.
+      </p>
+      <div class="about-signature">— Khady Niang Diakhaté, Fondatrice & Directrice Artistique</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="temoignages">
+  <div class="section-header reveal">
+    <div class="section-eyebrow"><span>Elles nous font confiance</span></div>
+    <h2 class="section-title">Des parcours <em>transformés</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">L'AMA a transformé ma passion en véritable métier. Aujourd'hui j'ai mon propre studio et une clientèle fidèle. Tout a commencé ici.</p>
+      <div class="testimonial-author">Aminata D.</div>
+      <div class="testimonial-role">Maquilleuse professionnelle · Dakar</div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay: 0.1s">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">La formation mariée m'a ouvert des portes incroyables. Les techniques apprises ici sont d'un niveau que je n'ai trouvé nulle part ailleurs en Afrique.</p>
+      <div class="testimonial-author">Fatoumata K.</div>
+      <div class="testimonial-role">Spécialiste mariage · Abidjan</div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay: 0.2s">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">J'ai fait la formation en ligne depuis le Cameroun. La qualité du suivi, la pédagogie de Mme Khady — c'est une expérience qui dépasse les frontières.</p>
+      <div class="testimonial-author">Cynthia N.</div>
+      <div class="testimonial-role">Formatrice beauté · Yaoundé</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="inscription">
+  <div class="cta-bg"></div>
+  <div class="or-divider"><span>✦</span></div>
+  <div class="section-eyebrow" style="justify-content:center; margin-bottom:24px;">
+    <span>Rejoignez l'académie</span>
+  </div>
+  <h2 class="section-title cta-section reveal" style="font-size: clamp(36px,5vw,72px); margin-bottom:20px; background:none; padding:0; text-align:center">Votre carrière <em>commence ici</em></h2>
+  <p class="cta-sub reveal">Inscriptions ouvertes pour la prochaine session. Places limitées.</p>
+  <div class="cta-actions reveal">
+    <a href="https://wa.me/221XXXXXXXXX" class="btn-primary">Nous contacter sur WhatsApp</a>
+    <a href="mailto:contact@africanmakeupacademy.com" class="btn-secondary">Envoyer un email</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AFRICAN MAKEUP ACADEMY</div>
+  <ul class="footer-links">
+    <li><a href="#formations">Formations</a></li>
+    <li><a href="#fondatrice">L'Académie</a></li>
+    <li><a href="#temoignages">Témoignages</a></li>
+    <li><a href="#inscription">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 African Makeup Academy · Dakar, Sénégal</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 4 + 'px';
+    cursor.style.top = my - 4 + 'px';
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = '48px';
+      ring.style.height = '48px';
+      ring.style.opacity = '0.3';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '32px';
+      ring.style.height = '32px';
+      ring.style.opacity = '0.6';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 80) {
+      nav.style.background = 'rgba(10,8,6,0.97)';
+      nav.style.backdropFilter = 'blur(8px)';
+      nav.style.borderBottom = '1px solid rgba(201,168,76,0.1)';
+    } else {
+      nav.style.background = 'linear-gradient(to bottom, rgba(10,8,6,0.95), transparent)';
+      nav.style.backdropFilter = '';
+      nav.style.borderBottom = '';
+    }
+  });
+</script>
+</body>
+</html>
